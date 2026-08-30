@@ -13,8 +13,8 @@
       "en-GB-Wavenet-D"
     ]
   },
-  "generatedAt": "2026-08-30T09:34:59.748Z",
-  "trackCount": 448,
+  "generatedAt": "2026-08-30T14:03:58.739Z",
+  "trackCount": 553,
   "usageBasis": "Google Cloud documentation permits using audio data files created with Cloud Text-to-Speech in applications and media, subject to the Google Cloud Platform Terms of Service and applicable law.",
   "trackBreakdown": {
     "generalPractice": 1,
@@ -22,6 +22,7 @@
     "dialogues": 30,
     "masteryActivities": 90,
     "pronunciationExamples": 90,
+    "grammarExamples": 105,
     "vocabulary": 236
   },
   "generator": "scripts/generate-google-tts.mjs",

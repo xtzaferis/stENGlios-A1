@@ -2,7 +2,7 @@
 
 Μην προσθέτεις ήχο από καταναλωτικές υπηρεσίες, ανεπίσημα endpoints, βίντεο ή τρίτες πηγές χωρίς σαφή δικαιώματα αναδιανομής.
 
-Το repository περιλαμβάνει 448 MP3 που δημιουργήθηκαν από πρωτότυπα κείμενα stENGlios μέσω του επίσημου Google Cloud Text-to-Speech API. Το βασικό υλικό χρησιμοποιεί την ανδρική φωνή `en-GB-Wavenet-B`, ενώ οι διάλογοι χρησιμοποιούν ξεχωριστές ανδρικές και γυναικείες φωνές. Η Google δηλώνει στην τεκμηρίωσή της ότι τα αρχεία ήχου που δημιουργούνται με την υπηρεσία μπορούν να χρησιμοποιηθούν σε εφαρμογές και μέσα, σύμφωνα με τους όρους του Google Cloud και την ισχύουσα νομοθεσία.
+Τα MP3 του repository δημιουργούνται από πρωτότυπα κείμενα stENGlios μέσω του επίσημου Google Cloud Text-to-Speech API. Το βασικό υλικό χρησιμοποιεί την ανδρική φωνή `en-GB-Wavenet-B`, ενώ οι διάλογοι και οι καθοδηγούμενες αναγνώσεις χρησιμοποιούν ξεχωριστές ανδρικές και γυναικείες φωνές. Ο ακριβής αριθμός αρχείων και η ανάλυσή τους καταγράφονται στο `provenance.json`. Η Google δηλώνει στην τεκμηρίωσή της ότι τα αρχεία ήχου που δημιουργούνται με την υπηρεσία μπορούν να χρησιμοποιηθούν σε εφαρμογές και μέσα, σύμφωνα με τους όρους του Google Cloud και την ισχύουσα νομοθεσία.
 
 - https://docs.cloud.google.com/text-to-speech/docs/basics
 - https://cloud.google.com/terms
@@ -41,6 +41,22 @@ Use this after changing the main course voice. It replaces vocabulary, readings,
 
 ```powershell
 node scripts/generate-google-tts.mjs --non-dialogues-only
+```
+
+### Regenerate only the guided readings
+
+Guided readings use the same explicit speaker assignments as the dialogues, with separate male and female voices in each reading MP3:
+
+```powershell
+node scripts/generate-google-tts.mjs --guided-readings-only
+```
+
+### Generate only the grammar examples
+
+Each grammar example has its own English MP3. Greek translations are interface text and are not sent to Text-to-Speech:
+
+```powershell
+node scripts/generate-google-tts.mjs --grammar-only
 ```
 
 Η προεπιλεγμένη φωνή για το βασικό υλικό είναι η ανδρική `en-GB-Wavenet-B`. Μπορείς να την αλλάξεις προσωρινά:

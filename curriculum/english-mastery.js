@@ -32,6 +32,72 @@
     ["Συνδεδεμένος λόγος B1","Μην σταματάς σε κάθε λέξη. Οργάνωσε τις ιδέες σε νοηματικές ομάδες με σαφείς συνδέσμους.",["At first, it was difficult.","However, I kept practising.","As a result, I feel more confident."]]
   ];
 
+  const pronunciationTranslations = [
+    ["Γεια, τι κάνεις;","Κατάγομαι από την Ελλάδα.","Τα λέμε."],
+    ["Δουλεύει από το σπίτι.","Εκείνος παίρνει το λεωφορείο.","Η καθημερινή μου ρουτίνα αλλάζει."],
+    ["Περπατήσαμε κατά μήκος της παραλίας.","Έβρεξε ξαφνικά.","Αποφασίσαμε να μείνουμε."],
+    ["Θα σου τηλεφωνήσω αργότερα.","Πρόκειται να κάνω αίτηση.","Θα συναντηθούμε την Πέμπτη."],
+    ["Θα μπορούσαμε να έχουμε τον λογαριασμό, παρακαλώ;","Τι προτείνετε;","Θα πάρω τη σούπα."],
+    ["Υπάρχει διαρροή.","Η θέρμανση δεν λειτουργεί.","Υπάρχουν δύο υπνοδωμάτια."],
+    ["η επόμενη αποβάθρα","ένα απευθείας τρένο","Περπάτησε προς τη γέφυρα."],
+    ["Αυτό είναι φθηνότερο.","Είναι πιο αξιόπιστο.","Ποια είναι η καλύτερη επιλογή;"],
+    ["Νιώθω άρρωστος/η εδώ και τρεις ημέρες.","Το έχω από τη Δευτέρα.","Έχετε πάρει κάτι;"],
+    ["Θα μπορούσατε να με βοηθήσετε;","Μπορώ να το τελειώσω.","Ίσως χρειαστώ περισσότερο χρόνο."],
+    ["Θα μπορούσατε να μου πείτε τι σημαίνει;","Ξέρετε πού βρίσκεται;","Μπορείτε να εξηγήσετε γιατί;"],
+    ["Έχω μια κράτηση.","Περιλαμβάνεται το πρωινό;","Μπορώ να αφήσω τις αποσκευές μου εδώ;"],
+    ["Θα ήθελα πολύ να έρθω μαζί σας.","Θα συναντηθούμε την Κυριακή.","Μην ανησυχείς."],
+    ["Ίσως βρέξει.","Ενδέχεται να σημειωθούν μπόρες.","Ο καιρός θα πρέπει να καθαρίσει."],
+    ["Πρώτα, πήρα το τρένο.","Μετά από αυτό, τηλεφώνησα στο γραφείο.","Τελικά, έφτασα στο σπίτι."],
+    ["Μένω εδώ εδώ και δύο χρόνια.","Έχω αρχίσει την ποδηλασία.","Μέχρι στιγμής, έχει πάει καλά."],
+    ["Προτείνω να ξεκινήσουμε νωρίς.","Θα μπορούσαμε να αλλάξουμε την προθεσμία;","Αυτό βγάζει νόημα."],
+    ["Περπατούσα προς το σπίτι.","Περιμέναμε όταν συνέβη.","Το τηλέφωνο χτύπησε ξαφνικά."],
+    ["Καταλαβαίνω την άποψή σου, αλλά…","Λυπάμαι, αλλά διαφωνώ.","Ωστόσο, υπάρχει ένα μειονέκτημα."],
+    ["Σύμφωνα με την αναφορά…","Το δημοτικό συμβούλιο ανακοίνωσε ότι…","Το άρθρο υποστηρίζει ότι…"],
+    ["Δημιούργησε αντίγραφα ασφαλείας των αρχείων σου.","Συνδέσου ξανά.","Απενεργοποίησε τη συσκευή."],
+    ["Λυπάμαι που παρεξήγησα.","Ήμουν λίγο αναστατωμένος/η.","Χαίρομαι που μιλήσαμε."],
+    ["Χρεώθηκα δύο φορές.","Η πληρωμή απορρίφθηκε.","Το τέλος θα επιστραφεί."],
+    ["Αν ήμουν στη θέση σου, θα ξεκινούσα σιγά-σιγά.","Γιατί δεν πας μια βόλτα;","Θα πρέπει να ξεκουραστείς περισσότερο."],
+    ["Η πτήση μου ακυρώθηκε.","Έχασα την πτήση ανταπόκρισης.","Δικαιούμαι αποζημίωση;"],
+    ["εξαιτίας της έντονης κυκλοφορίας","οπότε πήραμε το λεωφορείο","Ως αποτέλεσμα, τα απορρίμματα μειώθηκαν."],
+    ["Οι άνθρωποι τείνουν να φτάνουν στην ώρα τους.","Τα γεύματα γίνονται συχνά αργότερα.","Τα έθιμα μπορεί να διαφέρουν."],
+    ["Αν είχα χρόνο, θα ταξίδευα.","Τι θα έκανες;","Ίσως έκανα αίτηση."],
+    ["Συμφωνώ, αλλά το κόστος αποτελεί ανησυχία.","Αυτό θα μπορούσε να λειτουργήσει.","Είναι ένας λογικός συμβιβασμός."],
+    ["Στην αρχή, ήταν δύσκολο.","Ωστόσο, συνέχισα να εξασκούμαι.","Ως αποτέλεσμα, νιώθω μεγαλύτερη αυτοπεποίθηση."]
+  ];
+
+  const readingComprehension = [
+    ["Πότε μετακόμισε η Anna στη γειτονιά;",["Two weeks ago.","Two months ago.","Last year."],0,"Η Anna λέει ότι μετακόμισε πριν από δύο εβδομάδες."],
+    ["Πότε πηγαίνει συνήθως η Maya για περπάτημα;",["In the evening.","Before work.","At lunchtime."],0,"Η Maya λέει ότι συνήθως περπατά το βράδυ."],
+    ["Τι έκαναν όταν άρχισε να βρέχει;",["They found a café.","They went straight home.","They stayed on the beach."],0,"Ο Chris λέει ότι ευτυχώς βρήκαν ένα όμορφο καφέ."],
+    ["Γιατί πρέπει να ακυρώσει ο Tom την αυριανή συνάντηση;",["He is seeing a client at six.","He is travelling on Thursday.","He is working from home."],0,"Ο Tom έχει συνάντηση με πελάτη στις έξι."],
+    ["Τι αποφασίζει να παραγγείλει ο πελάτης;",["The soup and the grilled vegetables.","The soup and the fish.","Only the grilled vegetables."],0,"Ο πελάτης επιλέγει τη σούπα και τα ψητά λαχανικά."],
+    ["Πώς θα αντιμετωπίσει ο ιδιοκτήτης τη διαρροή;",["He will send a plumber tomorrow morning.","He will repair it himself tonight.","He will call again next week."],0,"Ο ιδιοκτήτης θα στείλει υδραυλικό αύριο το πρωί."],
+    ["Χρειάζεται ο ταξιδιώτης να αλλάξει τρένο;",["No, the service is direct.","Yes, after twenty minutes.","Yes, at Oxford."],0,"Το δρομολόγιο προς την Οξφόρδη είναι απευθείας."],
+    ["Γιατί θέλει ο πελάτης να αλλάξει τα ακουστικά;",["The left side does not work.","They are the wrong colour.","They are too expensive."],0,"Η αριστερή πλευρά των ακουστικών δεν λειτουργεί."],
+    ["Από πότε έχει ο ασθενής πονόλαιμο;",["Since Monday.","Since yesterday.","For three weeks."],0,"Ο ασθενής έχει πονόλαιμο από τη Δευτέρα."],
+    ["Ποιος θα βοηθήσει με την τελευταία ενότητα της αναφοράς;",["Lena.","The manager.","A client."],0,"Ο προϊστάμενος προτείνει να βοηθήσει η Lena."],
+    ["Γιατί χρησιμοποιείται present perfect στο παράδειγμα;",["The experience is connected to the present.","The action will happen in the future.","It describes a daily habit."],0,"Η εμπειρία συνδέεται με το παρόν."],
+    ["Πότε σερβίρεται το πρωινό;",["From seven until ten.","From six until nine.","From eight until eleven."],0,"Το πρωινό σερβίρεται από τις επτά έως τις δέκα."],
+    ["Ποια πρόσκληση μπορεί να δεχτεί η Sophie;",["Coffee on Sunday.","Dinner on Friday.","Lunch on Saturday."],0,"Η Sophie εργάζεται αργά την Παρασκευή, αλλά μπορεί την Κυριακή."],
+    ["Γιατί αποφασίζουν να μην ακυρώσουν τη βόλτα;",["The weather should clear up by four.","It will only rain in the morning.","The walk will be indoors."],0,"Η πρόγνωση δείχνει ότι ο καιρός θα ανοίξει μέχρι τις τέσσερις."],
+    ["Γιατί άργησε ο Nick στη συνάντηση;",["He missed his first train.","His phone stopped working.","He had to collect a parcel."],0,"Ο Nick έχασε το πρώτο του τρένο."],
+    ["Τι βοήθησε τον Mark να κάνει φίλους;",["He joined a local club.","He found a new job.","He moved to another city."],0,"Ο Mark γράφτηκε σε έναν τοπικό σύλλογο."],
+    ["Τι αποφασίζουν να βάλουν σε προτεραιότητα;",["The customer orders.","The website update.","The phone calls."],0,"Αποφασίζουν να ολοκληρώσουν πρώτα τις παραγγελίες των πελατών."],
+    ["Πώς κατάφερε η Jo να επικοινωνήσει με τον ιδιοκτήτη του σκύλου;",["She called the number on its collar.","She contacted the police.","She posted a photo online."],0,"Η Jo τηλεφώνησε στον αριθμό που βρήκε στο περιλαίμιο."],
+    ["Ποιο μειονέκτημα της εργασίας από το σπίτι αναφέρει ο Noah;",["Some people feel isolated.","It increases travel time.","It gives parents less flexibility."],0,"Ο Noah αναφέρει ότι ορισμένοι άνθρωποι νιώθουν απομονωμένοι."],
+    ["Ποιες αλλαγές αναφέρει το ρεπορτάζ για τα λεωφορεία;",["More evening buses and two new routes.","Fewer buses and higher prices.","Two new train routes."],0,"Το σχέδιο περιλαμβάνει περισσότερα βραδινά λεωφορεία και δύο νέες διαδρομές."],
+    ["Τι πρέπει να κάνει ο χρήστης πριν εγκαταστήσει την ενημέρωση;",["Back up the files.","Buy a new laptop.","Delete the video app."],0,"Η υποστήριξη προτείνει πρώτα τη δημιουργία αντιγράφων ασφαλείας."],
+    ["Γιατί η Sara δεν είχε δει τα μηνύματα της Mina;",["Her phone was broken.","She was too busy.","She had forgotten her password."],0,"Το τηλέφωνο της Sara ήταν χαλασμένο."],
+    ["Ποιο ήταν το ποσό της διπλής χρέωσης;",["Forty-eight pounds.","Twelve pounds.","Three hundred pounds."],0,"Η συναλλαγή ήταν σαράντα οκτώ λίρες."],
+    ["Ποια αλλαγή αποφασίζει να δοκιμάσει ο πελάτης;",["A short lunchtime walk three times a week.","A long run every morning.","A daily evening gym session."],0,"Ο πελάτης θεωρεί εφικτό έναν σύντομο περίπατο τρεις φορές την εβδομάδα."],
+    ["Τι θα προσφέρει η αεροπορική εταιρεία για τη νύχτα;",["Accommodation, meal vouchers and hotel transport.","Only a ticket refund.","Only a seat on the next flight."],0,"Ο επιβάτης δικαιούται διαμονή, κουπόνια φαγητού και μεταφορά."],
+    ["Ποιοι πρέπει επίσης να κάνουν μεγαλύτερες περιβαλλοντικές αλλαγές;",["Governments and companies.","Only individual drivers.","Only public transport users."],0,"Ο Owen τονίζει και την ευθύνη κυβερνήσεων και εταιρειών."],
+    ["Τι συνηθίζει η οικογένεια του James όταν επισκέπτεται κάποιον;",["They arrive on time and bring something small.","They arrive late and bring nothing.","They call only after dinner."],0,"Συνήθως φτάνουν στην ώρα τους και φέρνουν ένα μικρό δώρο."],
+    ["Γιατί ο Theo προτιμά να μείνει σε μία πόλη;",["He would have more chances to meet local people.","The English course would be free.","He would not need to study."],0,"Η παραμονή σε ένα μέρος θα του δώσει περισσότερες ευκαιρίες να γνωρίσει ντόπιους."],
+    ["Ποιον συμβιβασμό προτείνει η ομάδα για το πάρκο;",["Low-level lights that switch off after midnight.","Closing the park after dark.","Bright lights that stay on all night."],0,"Προτείνουν χαμηλό φωτισμό που θα κλείνει μετά τα μεσάνυχτα."],
+    ["Τι θέλει ακόμη να βελτιώσει ο μαθητής;",["Understanding faster conversations and using more vocabulary.","Writing dates and numbers only.","Translating every sentence first."],0,"Ο μαθητής θέλει να καταλαβαίνει γρηγορότερες συζητήσεις και να διευρύνει το λεξιλόγιό του."]
+  ];
+
   const modelAnswers = [
     "Hi, I’m Eleni. I’m originally from Thessaloniki, but I live in London now. I moved here three months ago for work. The neighbourhood is quite lively, and I’m enjoying it so far. It was nice meeting you. See you around!",
     "On weekdays, I usually get up at seven and have a quick breakfast. I commute by bus and start work at nine. I often go for a walk during my lunch break. In the evening, I cook, revise English and sometimes watch a series.",
@@ -104,17 +170,16 @@
       const previous = units[(index + units.length - 1) % units.length];
       const next = units[(index + 1) % units.length];
       const readingText = courseUnit.dialogue.map(line => `${line[0]}: ${line[1]}`).join(" ");
-      const targetLine = courseUnit.dialogue[Math.min(1, courseUnit.dialogue.length - 1)][1];
       const dictationLine = courseUnit.dialogue[courseUnit.dialogue.length - 1][1];
       return {
         id: courseUnit.id,
         canDo: [courseUnit.goal, `Μπορώ να χρησιμοποιήσω τη γλώσσα της ενότητας σε συνδεδεμένη προφορική ή γραπτή απάντηση επιπέδου ${courseUnit.cefr}.`],
-        pronunciation: { focus: pronunciation[index][0], tip: pronunciation[index][1], examples: pronunciation[index][2] },
+        pronunciation: { focus: pronunciation[index][0], tip: pronunciation[index][1], examples: pronunciation[index][2], translations: pronunciationTranslations[index] },
         reading: {
           title: `${courseUnit.title} · dialogue in context`,
           text: readingText,
           questions: [
-            ["Ποια αγγλική πρόταση εμφανίζεται στο κείμενο;", [targetLine, next.dialogue[0][1], previous.dialogue[0][1]], 0, `Η πρόταση «${targetLine}» βρίσκεται στο κείμενο.`],
+            readingComprehension[index],
             ["Ποιο είναι το κύριο θέμα του κειμένου;", [courseUnit.subtitle, next.subtitle, previous.subtitle], 0, `Το κείμενο εστιάζει στο θέμα: ${courseUnit.subtitle}.`]
           ]
         },
@@ -122,7 +187,7 @@
         modelAnswer: modelAnswers[index],
         culture: culture[index],
         audio: {
-          reading: `audio/en-${courseUnit.id}-reading.mp3?v=2`,
+          reading: `audio/en-${courseUnit.id}-reading.mp3?v=3`,
           pronunciation: `audio/en-${courseUnit.id}-pronunciation.mp3?v=2`,
           pronunciationExamples: pronunciation[index][2].map((_, exampleIndex) => `audio/en-${courseUnit.id}-pronunciation-${exampleIndex + 1}.mp3?v=2`),
           dictation: `audio/en-${courseUnit.id}-dictation.mp3?v=2`

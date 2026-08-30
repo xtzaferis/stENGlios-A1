@@ -29,6 +29,7 @@ await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-co
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-units-11-20.js")).href);
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-units-21-30.js")).href);
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "dialogue-voices.js")).href);
+await import(pathToFileURL(path.join(projectDirectory, "curriculum", "grammar-support.js")).href);
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-mastery.js")).href);
 
 const generalTracks = [
@@ -45,7 +46,7 @@ const escapeSsml = (text) => text
   .replaceAll(">", "&gt;")
   .replaceAll('"', "&quot;")
   .replaceAll("'", "&apos;");
-const dialogueTracks = globalThis.ENGLISH_COURSE.units.map((unit) => {
+const buildMultiVoiceSsml = (unit) => {
   const genders = globalThis.ENGLISH_DIALOGUE_GENDERS[unit.id];
   const speakerVoices = new Map();
   const genderUseCount = { female: 0, male: 0 };
@@ -61,25 +62,33 @@ const dialogueTracks = globalThis.ENGLISH_COURSE.units.map((unit) => {
     }
     return `<voice name="${speakerVoices.get(speaker)}">${escapeSsml(english)}</voice>`;
   });
-  return [
-    `en-${unit.id}.mp3`,
-    { ssml: `<speak>${turns.join('<break time="450ms"/>')}</speak>`, voice }
-  ];
-});
+  return `<speak>${turns.join('<break time="450ms"/>')}</speak>`;
+};
+const dialogueTracks = globalThis.ENGLISH_COURSE.units.map((unit) => [
+  `en-${unit.id}.mp3`,
+  { ssml: buildMultiVoiceSsml(unit), voice }
+]);
 const joinSpeechExamples = (examples) => examples
   .map((example) => {
     const text = example.trim();
     return /[.!?…]$/u.test(text) ? text : `${text}.`;
   })
   .join(" ");
+const courseUnitsById = new Map(globalThis.ENGLISH_COURSE.units.map((unit) => [unit.id, unit]));
 const masteryTracks = globalThis.ENGLISH_MASTERY.units.flatMap((unit) => [
-  [`en-${unit.id}-reading.mp3`, unit.reading.text],
+  [`en-${unit.id}-reading.mp3`, { ssml: buildMultiVoiceSsml(courseUnitsById.get(unit.id)), voice }],
   [`en-${unit.id}-pronunciation.mp3`, joinSpeechExamples(unit.pronunciation.examples)],
   [`en-${unit.id}-dictation.mp3`, unit.dictation.text]
 ]);
 const pronunciationExampleTracks = globalThis.ENGLISH_MASTERY.units.flatMap((unit) =>
   unit.pronunciation.examples.map((example, index) => [
     `en-${unit.id}-pronunciation-${index + 1}.mp3`,
+    example.trim()
+  ])
+);
+const grammarTracks = globalThis.ENGLISH_COURSE.units.flatMap((unit) =>
+  unit.grammar.examples.map((example, index) => [
+    `en-${unit.id}-grammar-${index + 1}.mp3`,
     example.trim()
   ])
 );
@@ -92,12 +101,16 @@ const vocabularyTracks = vocabularyItems.map(({ word, example }, index) => [
   `en-vocab-${String(index + 1).padStart(3, "0")}.mp3`,
   `${word}. ${example}`
 ]);
-const tracks = [...generalTracks, ...readingTracks, ...dialogueTracks, ...masteryTracks, ...pronunciationExampleTracks, ...vocabularyTracks];
+const tracks = [...generalTracks, ...readingTracks, ...dialogueTracks, ...masteryTracks, ...pronunciationExampleTracks, ...grammarTracks, ...vocabularyTracks];
 const dialogueFileNames = new Set(dialogueTracks.map(([fileName]) => fileName));
 const generationTracks = process.argv.includes("--pronunciation-only")
   ? tracks.filter(([fileName]) => fileName.includes("-pronunciation"))
   : process.argv.includes("--dialogues-only")
     ? dialogueTracks
+    : process.argv.includes("--guided-readings-only")
+      ? masteryTracks.filter(([fileName]) => /en-\d{2}-reading\.mp3$/u.test(fileName))
+    : process.argv.includes("--grammar-only")
+      ? grammarTracks
     : process.argv.includes("--non-dialogues-only")
       ? tracks.filter(([fileName]) => !dialogueFileNames.has(fileName))
     : tracks;
@@ -244,6 +257,7 @@ const provenance = {
     dialogues: dialogueTracks.length,
     masteryActivities: masteryTracks.length,
     pronunciationExamples: pronunciationExampleTracks.length,
+    grammarExamples: grammarTracks.length,
     vocabulary: vocabularyTracks.length
   },
   generator: "scripts/generate-google-tts.mjs",
