@@ -122,10 +122,10 @@
         modelAnswer: modelAnswers[index],
         culture: culture[index],
         audio: {
-          reading: `audio/en-${courseUnit.id}-reading.mp3`,
-          pronunciation: `audio/en-${courseUnit.id}-pronunciation.mp3?v=1`,
-          pronunciationExamples: pronunciation[index][2].map((_, exampleIndex) => `audio/en-${courseUnit.id}-pronunciation-${exampleIndex + 1}.mp3?v=1`),
-          dictation: `audio/en-${courseUnit.id}-dictation.mp3`
+          reading: `audio/en-${courseUnit.id}-reading.mp3?v=2`,
+          pronunciation: `audio/en-${courseUnit.id}-pronunciation.mp3?v=2`,
+          pronunciationExamples: pronunciation[index][2].map((_, exampleIndex) => `audio/en-${courseUnit.id}-pronunciation-${exampleIndex + 1}.mp3?v=2`),
+          dictation: `audio/en-${courseUnit.id}-dictation.mp3?v=2`
         }
       };
     }),

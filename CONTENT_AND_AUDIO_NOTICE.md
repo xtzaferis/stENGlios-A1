@@ -6,7 +6,7 @@ The English learning texts, dialogues, exercises, Greek translations, explanatio
 
 ## Synthetic audio and usage basis
 
-The repository contains 448 synthetic English MP3 files generated from original stENGlios course texts through the official Google Cloud Text-to-Speech API. They use the `en-GB-Wavenet-F` voice. No recordings copied from speakers, consumer websites, videos, podcasts, other courses, or unofficial text-to-speech endpoints are included.
+The repository contains 448 synthetic English MP3 files generated from original stENGlios course texts through the official Google Cloud Text-to-Speech API. General course material uses the male `en-GB-Wavenet-B` voice; dialogues use documented male and female British English voices. No recordings copied from speakers, consumer websites, videos, podcasts, other courses, or unofficial text-to-speech endpoints are included.
 
 Google's Cloud Text-to-Speech documentation states that audio data files created with the service may be used to power applications or augment media, subject to the Google Cloud Platform Terms of Service and applicable law. On that basis, these generated files are used and distributed as application assets in stENGlios. This is a record of provenance and the applicable service terms, not a claim that Google owns, endorses, or separately licenses the stENGlios course.
 

@@ -1,7 +1,7 @@
 (function () {
   const unit = (id, cefr, title, subtitle, minutes, goal, vocabulary, dialogue, grammar, quiz, speaking, writing) => ({
     id, cefr, title, subtitle, minutes, goal, vocabulary, dialogue, grammar, quiz, speaking, writing,
-    audio: `audio/en-${id}.mp3`
+    audio: `audio/en-${id}.mp3?v=2`
   });
 
   window.ENGLISH_COURSE = {

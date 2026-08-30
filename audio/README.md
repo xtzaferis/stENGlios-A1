@@ -2,7 +2,7 @@
 
 Μην προσθέτεις ήχο από καταναλωτικές υπηρεσίες, ανεπίσημα endpoints, βίντεο ή τρίτες πηγές χωρίς σαφή δικαιώματα αναδιανομής.
 
-Το repository περιλαμβάνει 448 MP3 που δημιουργήθηκαν από πρωτότυπα κείμενα stENGlios μέσω του επίσημου Google Cloud Text-to-Speech API, με τη φωνή `en-GB-Wavenet-F`. Η Google δηλώνει στην τεκμηρίωσή της ότι τα αρχεία ήχου που δημιουργούνται με την υπηρεσία μπορούν να χρησιμοποιηθούν σε εφαρμογές και μέσα, σύμφωνα με τους όρους του Google Cloud και την ισχύουσα νομοθεσία.
+Το repository περιλαμβάνει 448 MP3 που δημιουργήθηκαν από πρωτότυπα κείμενα stENGlios μέσω του επίσημου Google Cloud Text-to-Speech API. Το βασικό υλικό χρησιμοποιεί την ανδρική φωνή `en-GB-Wavenet-B`, ενώ οι διάλογοι χρησιμοποιούν ξεχωριστές ανδρικές και γυναικείες φωνές. Η Google δηλώνει στην τεκμηρίωσή της ότι τα αρχεία ήχου που δημιουργούνται με την υπηρεσία μπορούν να χρησιμοποιηθούν σε εφαρμογές και μέσα, σύμφωνα με τους όρους του Google Cloud και την ισχύουσα νομοθεσία.
 
 - https://docs.cloud.google.com/text-to-speech/docs/basics
 - https://cloud.google.com/terms
@@ -25,7 +25,25 @@
    node scripts/generate-google-tts.mjs --only-missing
    ```
 
-Η προεπιλεγμένη φωνή είναι `en-GB-Wavenet-F`. Μπορείς να την αλλάξεις προσωρινά:
+### Regenerate only the dialogues
+
+The dialogue generator uses SSML to place each speaker on a separate British English voice. Run this command without `--only-missing`, because the existing dialogue files must be replaced:
+
+```powershell
+node scripts/generate-google-tts.mjs --dialogues-only
+```
+
+The default dialogue voices are `en-GB-Wavenet-F` and `en-GB-Wavenet-A` for female speakers, and `en-GB-Wavenet-B` and `en-GB-Wavenet-D` for male speakers. The speaker-to-gender assignments are recorded in `curriculum/dialogue-voices.js`.
+
+### Regenerate everything except the dialogues
+
+Use this after changing the main course voice. It replaces vocabulary, readings, pronunciation, dictation, and general listening while preserving all 30 multi-speaker dialogue files:
+
+```powershell
+node scripts/generate-google-tts.mjs --non-dialogues-only
+```
+
+Η προεπιλεγμένη φωνή για το βασικό υλικό είναι η ανδρική `en-GB-Wavenet-B`. Μπορείς να την αλλάξεις προσωρινά:
 
 ```powershell
 $env:STENGLIOS_TTS_VOICE = "en-GB-Wavenet-C"

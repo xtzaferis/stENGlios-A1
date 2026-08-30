@@ -11,13 +11,24 @@ const audioDirectory = path.join(projectDirectory, "audio");
 const endpoint = "https://texttospeech.googleapis.com/v1/text:synthesize";
 const voice = {
   languageCode: "en-GB",
-  name: process.env.STENGLIOS_TTS_VOICE || "en-GB-Wavenet-F"
+  name: process.env.STENGLIOS_TTS_VOICE || "en-GB-Wavenet-B"
+};
+const dialogueVoices = {
+  female: [
+    process.env.STENGLIOS_TTS_FEMALE_VOICE || "en-GB-Wavenet-F",
+    process.env.STENGLIOS_TTS_FEMALE_VOICE_2 || "en-GB-Wavenet-A"
+  ],
+  male: [
+    process.env.STENGLIOS_TTS_MALE_VOICE || "en-GB-Wavenet-B",
+    process.env.STENGLIOS_TTS_MALE_VOICE_2 || "en-GB-Wavenet-D"
+  ]
 };
 
 globalThis.window = globalThis;
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-course.js")).href);
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-units-11-20.js")).href);
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-units-21-30.js")).href);
+await import(pathToFileURL(path.join(projectDirectory, "curriculum", "dialogue-voices.js")).href);
 await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-mastery.js")).href);
 
 const generalTracks = [
@@ -28,10 +39,33 @@ const readingTracks = [
   ["en-reading.mp3", "Maria moved to Bristol six months ago because she found a new job there. At first, she found the city confusing, but now she cycles to work and spends her weekends exploring local markets. She has already made a few friends through an evening photography class."]
 ];
 
-const dialogueTracks = globalThis.ENGLISH_COURSE.units.map((unit) => [
-  `en-${unit.id}.mp3`,
-  unit.dialogue.map((line) => line[1]).join(" ")
-]);
+const escapeSsml = (text) => text
+  .replaceAll("&", "&amp;")
+  .replaceAll("<", "&lt;")
+  .replaceAll(">", "&gt;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("'", "&apos;");
+const dialogueTracks = globalThis.ENGLISH_COURSE.units.map((unit) => {
+  const genders = globalThis.ENGLISH_DIALOGUE_GENDERS[unit.id];
+  const speakerVoices = new Map();
+  const genderUseCount = { female: 0, male: 0 };
+  const turns = unit.dialogue.map(([speaker, english]) => {
+    const gender = genders?.[speaker];
+    if (!dialogueVoices[gender]) {
+      throw new Error(`Missing dialogue gender for ${unit.id} / ${speaker}.`);
+    }
+    if (!speakerVoices.has(speaker)) {
+      const choices = dialogueVoices[gender];
+      speakerVoices.set(speaker, choices[genderUseCount[gender] % choices.length]);
+      genderUseCount[gender]++;
+    }
+    return `<voice name="${speakerVoices.get(speaker)}">${escapeSsml(english)}</voice>`;
+  });
+  return [
+    `en-${unit.id}.mp3`,
+    { ssml: `<speak>${turns.join('<break time="450ms"/>')}</speak>`, voice }
+  ];
+});
 const joinSpeechExamples = (examples) => examples
   .map((example) => {
     const text = example.trim();
@@ -59,12 +93,17 @@ const vocabularyTracks = vocabularyItems.map(({ word, example }, index) => [
   `${word}. ${example}`
 ]);
 const tracks = [...generalTracks, ...readingTracks, ...dialogueTracks, ...masteryTracks, ...pronunciationExampleTracks, ...vocabularyTracks];
+const dialogueFileNames = new Set(dialogueTracks.map(([fileName]) => fileName));
 const generationTracks = process.argv.includes("--pronunciation-only")
   ? tracks.filter(([fileName]) => fileName.includes("-pronunciation"))
-  : tracks;
+  : process.argv.includes("--dialogues-only")
+    ? dialogueTracks
+    : process.argv.includes("--non-dialogues-only")
+      ? tracks.filter(([fileName]) => !dialogueFileNames.has(fileName))
+    : tracks;
 
 if (process.argv.includes("--dry-run")) {
-  process.stdout.write(`Validated ${tracks.length} tracks for ${voice.name}; ${generationTracks.length} selected. No API request was sent.\n`);
+  process.stdout.write(`Validated ${tracks.length} tracks for ${[voice.name, ...dialogueVoices.female, ...dialogueVoices.male].filter((name, index, names) => names.indexOf(name) === index).join(", ")}; ${generationTracks.length} selected. No API request was sent.\n`);
   process.exit(0);
 }
 
@@ -139,7 +178,7 @@ async function getGoogleAuth() {
   }
 }
 
-async function synthesize(fileName, text, auth) {
+async function synthesize(fileName, content, auth) {
   const headers = {
     Authorization: `Bearer ${auth.accessToken}`,
     "Content-Type": "application/json"
@@ -152,8 +191,8 @@ async function synthesize(fileName, text, auth) {
     method: "POST",
     headers,
     body: JSON.stringify({
-      input: { text },
-      voice,
+      input: typeof content === "string" ? { text: content } : { ssml: content.ssml },
+      voice: typeof content === "string" ? voice : content.voice,
       audioConfig: { audioEncoding: "MP3", speakingRate: 0.92, pitch: 0 }
     })
   });
@@ -178,12 +217,12 @@ const onlyMissing = process.argv.includes("--only-missing");
 let generatedCount = 0;
 let skippedCount = 0;
 
-for (const [fileName, text] of generationTracks) {
+for (const [fileName, content] of generationTracks) {
   if (onlyMissing && existsSync(path.join(audioDirectory, fileName))) {
     skippedCount++;
     continue;
   }
-  await synthesize(fileName, text, auth);
+  await synthesize(fileName, content, auth);
   generatedCount++;
 }
 
@@ -192,6 +231,10 @@ const provenance = {
   serviceEndpoint: endpoint,
   languageCode: voice.languageCode,
   voiceName: voice.name,
+  dialogueVoiceNames: {
+    female: dialogueVoices.female,
+    male: dialogueVoices.male
+  },
   generatedAt: new Date().toISOString(),
   trackCount: tracks.length,
   usageBasis: "Google Cloud documentation permits using audio data files created with Cloud Text-to-Speech in applications and media, subject to the Google Cloud Platform Terms of Service and applicable law.",
