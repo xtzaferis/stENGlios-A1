@@ -194,6 +194,7 @@ const provenance = {
   voiceName: voice.name,
   generatedAt: new Date().toISOString(),
   trackCount: tracks.length,
+  usageBasis: "Google Cloud documentation permits using audio data files created with Cloud Text-to-Speech in applications and media, subject to the Google Cloud Platform Terms of Service and applicable law.",
   trackBreakdown: {
     generalPractice: generalTracks.length,
     levelReadings: readingTracks.length,

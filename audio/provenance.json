@@ -5,6 +5,7 @@
   "voiceName": "en-GB-Wavenet-F",
   "generatedAt": "2026-08-30T08:46:30.839Z",
   "trackCount": 448,
+  "usageBasis": "Google Cloud documentation permits using audio data files created with Cloud Text-to-Speech in applications and media, subject to the Google Cloud Platform Terms of Service and applicable law.",
   "trackBreakdown": {
     "generalPractice": 1,
     "levelReadings": 1,
