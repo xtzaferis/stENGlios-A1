@@ -1,17 +1,17 @@
 {
   "provider": "Google Cloud Text-to-Speech",
   "serviceEndpoint": "https://texttospeech.googleapis.com/v1/text:synthesize",
-  "languageCode": "nb-NO",
-  "voiceName": "nb-NO-Wavenet-F",
-  "generatedAt": "2026-08-28T15:56:44.477Z",
-  "trackCount": 441,
+  "languageCode": "en-GB",
+  "voiceName": "en-GB-Wavenet-F",
+  "generatedAt": "2026-08-30T08:46:30.839Z",
+  "trackCount": 448,
   "trackBreakdown": {
     "generalPractice": 1,
     "levelReadings": 1,
-    "a1Dialogues": 30,
-    "a1MasteryActivities": 90,
-    "a1PronunciationExamples": 90,
-    "a1Vocabulary": 229
+    "dialogues": 30,
+    "masteryActivities": 90,
+    "pronunciationExamples": 90,
+    "vocabulary": 236
   },
   "generator": "scripts/generate-google-tts.mjs",
   "terms": "https://cloud.google.com/terms",

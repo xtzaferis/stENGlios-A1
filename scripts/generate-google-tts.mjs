@@ -10,26 +10,26 @@ const projectDirectory = path.resolve(scriptDirectory, "..");
 const audioDirectory = path.join(projectDirectory, "audio");
 const endpoint = "https://texttospeech.googleapis.com/v1/text:synthesize";
 const voice = {
-  languageCode: "nb-NO",
-  name: process.env.STENGLIOS_TTS_VOICE || "nb-NO-Wavenet-F"
+  languageCode: "en-GB",
+  name: process.env.STENGLIOS_TTS_VOICE || "en-GB-Wavenet-F"
 };
 
 globalThis.window = globalThis;
-await import(pathToFileURL(path.join(projectDirectory, "curriculum", "a1-course.js")).href);
-await import(pathToFileURL(path.join(projectDirectory, "curriculum", "a1-units-11-20.js")).href);
-await import(pathToFileURL(path.join(projectDirectory, "curriculum", "a1-units-21-30.js")).href);
-await import(pathToFileURL(path.join(projectDirectory, "curriculum", "a1-mastery.js")).href);
+await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-course.js")).href);
+await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-units-11-20.js")).href);
+await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-units-21-30.js")).href);
+await import(pathToFileURL(path.join(projectDirectory, "curriculum", "english-mastery.js")).href);
 
 const generalTracks = [
-  ["a1-listening.mp3", "Hei, jeg heter Maja. Hyggelig å møte deg!"]
+  ["en-listening.mp3", "I have lived here for six months, and I am starting to feel at home."]
 ];
 
 const readingTracks = [
-  ["a1-reading.mp3", "Maja bor i Bergen. Hun jobber på et lite hotell. Hver morgen tar hun bussen til jobb. Etter jobb liker hun å gå en tur ved sjøen."]
+  ["en-reading.mp3", "Maria moved to Bristol six months ago because she found a new job there. At first, she found the city confusing, but now she cycles to work and spends her weekends exploring local markets. She has already made a few friends through an evening photography class."]
 ];
 
-const a1Tracks = globalThis.A1_COURSE.units.map((unit) => [
-  `a1-${unit.id}.mp3`,
+const dialogueTracks = globalThis.ENGLISH_COURSE.units.map((unit) => [
+  `en-${unit.id}.mp3`,
   unit.dialogue.map((line) => line[1]).join(" ")
 ]);
 const joinSpeechExamples = (examples) => examples
@@ -38,27 +38,27 @@ const joinSpeechExamples = (examples) => examples
     return /[.!?…]$/u.test(text) ? text : `${text}.`;
   })
   .join(" ");
-const masteryTracks = globalThis.A1_MASTERY.units.flatMap((unit) => [
-  [`a1-${unit.id}-reading.mp3`, unit.reading.text],
-  [`a1-${unit.id}-pronunciation.mp3`, joinSpeechExamples(unit.pronunciation.examples)],
-  [`a1-${unit.id}-dictation.mp3`, unit.dictation.text]
+const masteryTracks = globalThis.ENGLISH_MASTERY.units.flatMap((unit) => [
+  [`en-${unit.id}-reading.mp3`, unit.reading.text],
+  [`en-${unit.id}-pronunciation.mp3`, joinSpeechExamples(unit.pronunciation.examples)],
+  [`en-${unit.id}-dictation.mp3`, unit.dictation.text]
 ]);
-const pronunciationExampleTracks = globalThis.A1_MASTERY.units.flatMap((unit) =>
+const pronunciationExampleTracks = globalThis.ENGLISH_MASTERY.units.flatMap((unit) =>
   unit.pronunciation.examples.map((example, index) => [
-    `a1-${unit.id}-pronunciation-${index + 1}.mp3`,
+    `en-${unit.id}-pronunciation-${index + 1}.mp3`,
     example.trim()
   ])
 );
 const vocabularyItems = [...new Map(
-  globalThis.A1_COURSE.units
+  globalThis.ENGLISH_COURSE.units
     .flatMap((unit) => unit.vocabulary)
-    .map(([word, , example]) => [word.toLocaleLowerCase("nb-NO"), { word, example }])
+    .map(([word, , example]) => [word.toLocaleLowerCase("en-GB"), { word, example }])
 ).values()];
 const vocabularyTracks = vocabularyItems.map(({ word, example }, index) => [
-  `a1-vocab-${String(index + 1).padStart(3, "0")}.mp3`,
+  `en-vocab-${String(index + 1).padStart(3, "0")}.mp3`,
   `${word}. ${example}`
 ]);
-const tracks = [...generalTracks, ...readingTracks, ...a1Tracks, ...masteryTracks, ...pronunciationExampleTracks, ...vocabularyTracks];
+const tracks = [...generalTracks, ...readingTracks, ...dialogueTracks, ...masteryTracks, ...pronunciationExampleTracks, ...vocabularyTracks];
 const generationTracks = process.argv.includes("--pronunciation-only")
   ? tracks.filter(([fileName]) => fileName.includes("-pronunciation"))
   : tracks;
@@ -197,10 +197,10 @@ const provenance = {
   trackBreakdown: {
     generalPractice: generalTracks.length,
     levelReadings: readingTracks.length,
-    a1Dialogues: a1Tracks.length,
-    a1MasteryActivities: masteryTracks.length,
-    a1PronunciationExamples: pronunciationExampleTracks.length,
-    a1Vocabulary: vocabularyTracks.length
+    dialogues: dialogueTracks.length,
+    masteryActivities: masteryTracks.length,
+    pronunciationExamples: pronunciationExampleTracks.length,
+    vocabulary: vocabularyTracks.length
   },
   generator: "scripts/generate-google-tts.mjs",
   terms: "https://cloud.google.com/terms",
